@@ -1,0 +1,118 @@
+class StudentResult {
+    // 🔹 Static variables (common for all students)
+    static String schoolName = "Sunshine Academy";
+    static int passingMarks = 40;
+    static int totalStudents = 0;
+    static int highestMarks = 0;
+    static int lowestMarks = 100;
+    static int totalMarks = 0;
+    static String topperName = "";
+    static String weakestName = "";
+
+    // 🔸 Non-static variables (unique for each student)
+    String studentName;
+    int rollNo;
+    int marks;
+    String grade;
+    String remarks;
+
+    // 🔸 Constructor (non-static)
+    StudentResult(String name, int roll, int marks) {
+        this.studentName = name;
+        this.rollNo = roll;
+        this.marks = marks;
+        this.grade = assignGrade(marks);
+        this.remarks = giveRemarks(marks);
+
+        totalStudents++;
+        totalMarks += marks;
+
+        // Static tracking logic
+        if (marks > highestMarks) {
+            highestMarks = marks;
+            topperName = name;
+        }
+        if (marks < lowestMarks) {
+            lowestMarks = marks;
+            weakestName = name;
+        }
+    }
+
+    // 🔸 Non-static method to assign grade
+    String assignGrade(int marks) {
+        if (marks >= 90) return "A+";
+        else if (marks >= 80) return "A";
+        else if (marks >= 70) return "B";
+        else if (marks >= 60) return "C";
+        else if (marks >= 40) return "D";
+        else return "F";
+    }
+
+    // 🔸 Non-static method to give remarks
+    String giveRemarks(int marks) {
+        if (marks >= 90) return "Excellent";
+        else if (marks >= 75) return "Very Good";
+        else if (marks >= 60) return "Good";
+        else if (marks >= 40) return "Needs Improvement";
+        else return "Poor";
+    }
+
+    // 🔸 Non-static method to display student details
+    void displayDetails() {
+        System.out.println("School Name: " + schoolName);
+        System.out.println("Name: " + studentName);
+        System.out.println("Roll No: " + rollNo);
+        System.out.println("Marks: " + marks);
+        System.out.println("Grade: " + grade);
+        System.out.println("Remarks: " + remarks);
+
+        if (marks >= passingMarks)
+            System.out.println("Result: PASS");
+        else
+            System.out.println("Result: FAIL");
+
+        System.out.println("------------------------------");
+    }
+
+    // 🔹 Static method to change school name
+    static void changeSchoolName(String newName) {
+        schoolName = newName;
+    }
+
+    // 🔹 Static method to display overall summary
+    static void showSummary() {
+        double average = (double) totalMarks / totalStudents;
+        System.out.println("SCHOOL SUMMARY");
+        System.out.println("Total Students: " + totalStudents);
+        System.out.println("Topper: " + topperName + " (" + highestMarks + ")");
+        System.out.println("Lowest Scorer: " + weakestName + " (" + lowestMarks + ")");
+        System.out.println("Average Marks: " + String.format("%.2f", average));
+        System.out.println("Passing Marks: " + passingMarks);
+        System.out.println("===============================");
+    }
+}
+
+// 🔹 Main class
+public class Main {
+    public static void main(String[] args) {
+        // change school name (static)
+        StudentResult.changeSchoolName("Sunshine Academy");
+
+        // create non-static student objects
+        StudentResult s1 = new StudentResult("Tamol", 101, 78);
+        StudentResult s2 = new StudentResult("Ravi", 102, 35);
+        StudentResult s3 = new StudentResult("Anjali", 103, 90);
+        StudentResult s4 = new StudentResult("Krish", 104, 95);
+        StudentResult s5 = new StudentResult("Neha", 105, 55);
+
+        // display individual student details
+        s1.displayDetails();
+        s2.displayDetails();
+        s3.displayDetails();
+        s4.displayDetails();
+        s5.displayDetails();
+
+        // display overall summary
+        StudentResult.showSummary();
+    }
+}
